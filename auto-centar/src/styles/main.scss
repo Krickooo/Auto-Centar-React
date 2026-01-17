@@ -1,0 +1,410 @@
+// Global styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  gap: 2rem;
+  background: #b8c8d8;
+  padding: 1rem 2rem;
+  align-items: center;
+  justify-content: center;
+
+  a {
+    color: #333;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    font-weight: 500;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    &.our-story {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 24px;
+
+        img {
+          height: 24px;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+// Main content
+.main-content {
+  flex: 1;
+  padding: 0;
+}
+
+// Content page layout
+.content-page {
+  display: flex;
+  flex-direction: column;
+}
+
+// Locations section with background image
+.locations-section {
+  width: 100%;
+  position: relative;
+
+  .locations-background {
+    background: url('https://i.ibb.co/Z6HPGPj0/road-without-car.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    position: relative;
+    padding: 4rem 2rem;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    
+    // Blur overlay effect
+    &::before {
+      display: none;
+    }
+
+    > * {
+      position: relative;
+    }
+
+    .locations-title {
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      margin-bottom: 0.8rem;
+      text-align: left;
+      font-weight: bold;
+      margin-left: 0;
+    }
+
+    .location-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-width: 250px;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .locations-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .location-card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1.5rem;
+      border-radius: 12px;
+      min-width: 250px;
+      flex: 1;
+      max-width: 280px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      height: 100%;
+
+      > strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        color: #1e3a5f;
+        font-weight: 700;
+      }
+
+      p {
+        color: #666;
+        font-size: 0.95rem;
+        white-space: nowrap;
+
+        strong {
+          color: #1e3a5f;
+          font-weight: 700;
+          display: inline;
+        }
+
+        .address-text {
+          color: #FF8C00;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// Cars section - white background
+.cars-container {
+  background: white;
+  padding: 2rem;
+}
+
+.cars-section {
+  display: flex;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+// Large car image on the left
+.car-main-image {
+  flex: 0 0 auto;
+  width: 420px;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+// Car details in the center/right
+.car-details-info {
+  flex: 0 1 450px;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+
+  .price-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+
+    h3 {
+      font-size: 1.3rem;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .starting-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1e3a5f;
+    }
+  }
+
+  .car-specs {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+
+    .specs-column {
+      flex: 1;
+      min-width: 200px;
+
+      p {
+        margin-bottom: 1rem;
+        color: #555;
+        line-height: 1.8;
+
+        strong {
+          color: #333;
+          display: inline-block;
+          min-width: 150px;
+        }
+
+        .color-swatch {
+          display: inline-block;
+          width: 30px;
+          height: 20px;
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          margin: 0 8px;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+}
+
+// Car thumbnails grid on the right
+.cars-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  flex: 0 0 auto;
+  width: 360px;
+
+  .car-thumbnail {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0.25rem 0;
+
+      &.price {
+        font-weight: bold;
+        color: #333;
+        font-size: 1rem;
+      }
+    }
+
+    &:hover {
+      background: #e8e8e8;
+    }
+
+    &.active {
+      background: #fff3e0;
+      border-color: #FF6B35;
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+    }
+  }
+}
+
+// Other pages
+.about-page,
+.info-page,
+.actions-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+
+  h2 {
+    margin-bottom: 1.5rem;
+    color: #222;
+    font-size: 2rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #555;
+  }
+}
+
+// Footer - dark blue background
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: #1e3a5f;
+  color: white;
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+
+    a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: opacity 0.3s;
+
+      &:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .footer-copyright {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 992px) {
+  .cars-section {
+    flex-direction: column;
+
+    .cars-thumbnails {
+      width: 100%;
+      max-width: 100%;
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .car-details-info {
+    .car-specs {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .locations-section .locations-background {
+    padding: 2rem 1rem;
+
+    .locations-title {
+      font-size: 2rem;
+    }
+
+    .locations-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .location-card {
+      max-width: 100%;
+    }
+  }
+
+  .cars-section {
+    .cars-thumbnails {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
